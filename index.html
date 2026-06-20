@@ -25,7 +25,241 @@
             --disqualified-color: #6b7280;
         }
 
-        body { font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px 0; }
+        body {
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        /* ==================== LOGIN PAGE ==================== */
+        #loginPage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .login-logo {
+            max-width: 120px;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            margin-bottom: 16px;
+            border-radius: 10px;
+        }
+
+        .login-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 4px;
+        }
+
+        .login-subtitle {
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+
+        .login-input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .login-input-group .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .login-input-group input {
+            width: 100%;
+            padding: 13px 14px 13px 42px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1rem;
+            transition: all 0.25s;
+            outline: none;
+        }
+
+        .login-input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        .login-input-group .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 1rem;
+        }
+
+        .login-input-group .toggle-password:hover { color: var(--primary-color); }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Sarabun', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+            margin-top: 8px;
+        }
+
+        .btn-login:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37,99,235,0.4);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-error {
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            margin-top: 14px;
+            display: none;
+        }
+
+        .login-gas-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .login-gas-label {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .login-gas-input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #6b7280;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .login-gas-input:focus { border-color: var(--primary-color); }
+
+        /* ==================== TOPBAR (after login) ==================== */
+        #mainPage { display: none; }
+
+        .topbar {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .user-info-name {
+            font-weight: 700;
+            color: var(--dark-color);
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+
+        .user-info-role {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .role-admin { background: #dbeafe; color: var(--primary-color); }
+        .role-user  { background: #d1fae5; color: #065f46; }
+
+        .btn-logout {
+            background: none;
+            border: 2px solid #e5e7eb;
+            color: #6b7280;
+            border-radius: 10px;
+            padding: 7px 16px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+            background: #fee2e2;
+        }
+
+        /* ==================== MAIN LAYOUT (same as original) ==================== */
         .main-container { max-width: 1400px; margin: 0 auto; padding-left: 15px; padding-right: 15px; }
         .header-section { background: white; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center; }
         .company-logo { max-width: 180px; max-height: 120px; width: auto; height: auto; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 8px 25px rgba(37,99,235,0.15); transition: all 0.3s ease; border: 3px solid rgba(37,99,235,0.1); }
@@ -91,6 +325,9 @@
         .sheets-card .section-title { color: #10b981; border-bottom-color: #10b981; }
         .sheets-url-input { font-family: monospace; font-size: 0.85rem; }
 
+        /* ซ่อน Admin-only elements สำหรับ user ธรรมดา */
+        .admin-only { display: none; }
+
         @media print {
             .no-print { display: none !important; }
             body { background: white; padding: 0; }
@@ -101,11 +338,81 @@
             .company-logo { max-width: 140px; max-height: 90px; }
             .company-name { font-size: 1.5rem; }
             .system-title { font-size: 1.2rem; }
+            .login-card { padding: 32px 24px; }
+            .topbar { flex-direction: column; gap: 10px; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="loginPage">
+    <div class="login-card">
+        <div class="text-center mb-2">
+            <img src="https://i.postimg.cc/FHGkmGKB/NOVASOL-1/logo.png"
+                 alt="โนวาโซล"
+                 class="login-logo"
+                 onerror="this.style.display='none'">
+        </div>
+        <div class="text-center">
+            <div class="login-title">ห้างหุ้นส่วนจำกัด โนวาโซล</div>
+            <div class="login-subtitle">ระบบประเมินราคา Bidding — กรุณาเข้าสู่ระบบ</div>
+        </div>
+
+        <div class="login-input-group">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="loginUsername" placeholder="ชื่อผู้ใช้งาน (Username)" autocomplete="username">
+        </div>
+
+        <div class="login-input-group">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="รหัสผ่าน (Password)" autocomplete="current-password">
+            <button type="button" class="toggle-password" id="togglePwd" title="แสดง/ซ่อนรหัสผ่าน">
+                <i class="fas fa-eye" id="togglePwdIcon"></i>
+            </button>
+        </div>
+
+        <button class="btn-login" id="btnLogin">
+            <i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ
+        </button>
+
+        <div class="login-error" id="loginError"></div>
+
+        <!-- GAS URL (ต้องใส่ก่อน login เพื่อดึง User sheet) -->
+        <div class="login-gas-section">
+            <label class="login-gas-label">
+                <i class="fas fa-link me-1"></i> Google Apps Script Web App URL
+                <span style="color:#ef4444;">*</span>
+            </label>
+            <input type="url" class="login-gas-input" id="loginGasUrl"
+                placeholder="https://script.google.com/macros/s/.../exec">
+            <div style="font-size:0.72rem;color:#b0b7c3;margin-top:4px;">
+                ต้องใส่ URL ก่อนจึงจะเข้าสู่ระบบได้ ระบบจะตรวจสอบผู้ใช้จาก Google Sheets
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MAIN PAGE (after login) ==================== -->
+<div id="mainPage">
 <div class="main-container">
+
+    <!-- Top Bar -->
+    <div class="topbar no-print animate__animated animate__fadeInDown">
+        <div class="topbar-user">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div>
+                <div class="user-info-name" id="userDisplayName">—</div>
+                <div class="user-info-role">
+                    <span class="role-badge" id="userRoleBadge">—</span>
+                    &nbsp;เข้าสู่ระบบเมื่อ <span id="userLoginTime">—</span>
+                </div>
+            </div>
+        </div>
+        <button class="btn-logout" id="btnLogout">
+            <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+        </button>
+    </div>
 
     <!-- ค้นหาประวัติ -->
     <div class="search-history-box animate__animated animate__fadeInDown no-print">
@@ -128,20 +435,14 @@
         <div class="system-title">ระบบประเมินราคา Bidding</div>
     </div>
 
-    <!-- Google Sheets -->
-    <div class="sheets-card animate__animated animate__fadeInUp no-print">
+    <!-- Google Sheets URL (hidden after login, GAS URL already set) -->
+    <div class="sheets-card animate__animated animate__fadeInUp no-print admin-only" id="sheetsConfigCard">
         <h3 class="section-title"><i class="fab fa-google"></i> เชื่อมต่อ Google Sheets</h3>
         <div class="row align-items-end">
             <div class="col-md-12 mb-3">
                 <label class="form-label">URL ของ Google Apps Script (Web App URL)</label>
-                <input type="url" class="form-control sheets-url-input" id="gasWebAppUrl"
-                    placeholder="https://script.google.com/macros/s/XXXXXXXX/exec"
-                    value="https://script.google.com/macros/s/AKfycbx3CFaO5FxqTGfpEWH5Lns8m4YGMvSJtfIHuqeJDHaJWJPu50vRIUyhwjxF-qVZ-iqffw/exec">
-                <small class="text-muted">
-                    วาง URL จาก Google Apps Script › Deploy › Manage deployments ที่นี่
-                    (ต้อง Deploy เป็น Web App แบบ Execute as: Me, Who has access: Anyone)
-                    — ทุกเครื่องที่ใส่ URL เดียวกันนี้จะเห็นประวัติชุดเดียวกัน เพราะข้อมูลทั้งหมดเก็บอยู่ใน Google Sheets ไม่ใช่ในเครื่อง
-                </small>
+                <input type="url" class="form-control sheets-url-input" id="gasWebAppUrl" readonly>
+                <small class="text-muted">URL ถูกตั้งค่าจากหน้า Login แล้ว (แสดงเฉพาะ Admin)</small>
             </div>
         </div>
         <div class="mt-2">
@@ -347,10 +648,13 @@
     <!-- ประวัติ -->
     <div id="historySection" style="display:none;">
         <div class="table-container animate__animated animate__fadeInUp">
-            <h4 class="section-title"><i class="fas fa-history"></i> ประวัติการประเมินราคา <small class="text-muted" style="font-size:0.9rem;">(ข้อมูลจาก Google Sheets — เห็นเหมือนกันทุกเครื่อง)</small></h4>
+            <h4 class="section-title">
+                <i class="fas fa-history"></i> ประวัติการประเมินราคา
+                <small class="text-muted" style="font-size:0.9rem;">(ข้อมูลจาก Google Sheets — เห็นเหมือนกันทุกเครื่อง)</small>
+            </h4>
             <div class="mb-3">
                 <button class="btn btn-secondary" id="btnHideHistory"><i class="fas fa-arrow-left"></i> กลับ</button>
-                <button class="btn btn-danger ms-2" id="btnClearHistory"><i class="fas fa-trash-alt"></i> ลบทั้งหมด</button>
+                <button class="btn btn-danger ms-2 admin-only" id="btnClearHistory"><i class="fas fa-trash-alt"></i> ลบทั้งหมด</button>
                 <button class="btn btn-success ms-2" id="btnExportHistory"><i class="fas fa-file-excel"></i> ส่งออก CSV</button>
                 <button class="btn btn-warning ms-2" id="btnFixData"><i class="fas fa-sync-alt"></i> รีเฟรชข้อมูล</button>
             </div>
@@ -367,7 +671,9 @@
             </table>
         </div>
     </div>
-</div>
+
+</div><!-- /.main-container -->
+</div><!-- /#mainPage -->
 
 <!-- Modal: อัปเดตสถานะ -->
 <div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
@@ -429,13 +735,40 @@
 <script>
 // ==================== STATE ====================
 let currentCalculation    = null;
-let cloudHistory          = [];   // ประวัติล่าสุดที่โหลดมาจาก Google Sheets (ใช้ร่วมกันทุกเครื่อง)
+let cloudHistory          = [];
 let historyTable          = null;
 let currentMonthlyCost    = 0;
 let selectedMonthsForSave = 1;
 let contractMonths        = 0;
 let statusModalInstance   = null;
 let detailModalInstance   = null;
+
+// ==================== SESSION ====================
+// เก็บ session ใน sessionStorage (หมดเมื่อปิดแท็บ)
+// เก็บแค่ข้อมูลที่จำเป็น ไม่เก็บรหัสผ่าน
+let currentUser = null;  // { username, displayName, role, email }
+
+function saveSession(user) {
+    currentUser = user;
+    sessionStorage.setItem('novasol_session', JSON.stringify(user));
+    sessionStorage.setItem('novasol_gas_url', $('#loginGasUrl').val().trim());
+}
+
+function loadSession() {
+    const raw = sessionStorage.getItem('novasol_session');
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch { return null; }
+}
+
+function clearSession() {
+    currentUser = null;
+    sessionStorage.removeItem('novasol_session');
+    sessionStorage.removeItem('novasol_gas_url');
+}
+
+function getGasUrlFromSession() {
+    return sessionStorage.getItem('novasol_gas_url') || $('#gasWebAppUrl').val().trim();
+}
 
 // ==================== UTILS ====================
 function formatCurrency(num) {
@@ -444,8 +777,8 @@ function formatCurrency(num) {
 }
 function pFloat(id) { return parseFloat($(`#${id}`).val()) || 0; }
 
-// ==================== GAS URL ====================
-function getGasUrl() { return $('#gasWebAppUrl').val().trim(); }
+// ==================== GAS CALL ====================
+function getGasUrl() { return getGasUrlFromSession(); }
 
 function isValidGasUrl(url) {
     return url && url.startsWith('https://script.google.com/macros/s/');
@@ -459,28 +792,15 @@ function showSheetsStatus(msg, type) {
 }
 function hideSheetsStatus() { $('#sheetsStatus').addClass('d-none'); }
 
-// ==================== GAS CALL (GET + querystring) ====================
-// สำคัญ: ห้ามใส่ mode:'no-cors' เด็ดขาด เพราะจะทำให้อ่านค่า response กลับมาไม่ได้เลย
-// (จะได้ response แบบ opaque) ซึ่งเป็นสาเหตุที่ทำให้ดึงประวัติย้อนกลับมาแสดงไม่ได้
-// Google Apps Script เปิด CORS ให้แบบ GET ธรรมดาอยู่แล้วเมื่อ deploy เป็น
-// Web App: Execute as "Me", Who has access "Anyone"
 async function callGas(action, payload) {
     const url = getGasUrl();
-    if (!isValidGasUrl(url)) {
-        showSheetsStatus('<i class="fas fa-exclamation-triangle"></i> กรุณาใส่ URL ของ Google Apps Script Web App ให้ถูกต้องก่อน (ต้องขึ้นต้นด้วย https://script.google.com/macros/s/)', 'warning');
-        return null;
-    }
-
+    if (!isValidGasUrl(url)) return null;
     const params = new URLSearchParams({
-        action: action,
+        action:  action,
         payload: JSON.stringify(payload || {})
     });
-
     try {
-        const res = await fetch(`${url}?${params.toString()}`, {
-            method: 'GET',
-            cache: 'no-cache'
-        });
+        const res  = await fetch(`${url}?${params.toString()}`, { method: 'GET', cache: 'no-cache' });
         const json = await res.json();
         return json;
     } catch (err) {
@@ -489,24 +809,123 @@ async function callGas(action, payload) {
     }
 }
 
-// ==================== HISTORY: โหลดจาก Google Sheets ====================
-async function loadCloudHistory() {
-    const url = getGasUrl();
-    if (!isValidGasUrl(url)) {
-        showSheetsStatus('<i class="fas fa-exclamation-triangle"></i> กรุณาใส่ URL ของ Google Apps Script ก่อนจึงจะดูประวัติได้', 'warning');
+// ==================== LOGIN ====================
+async function doLogin() {
+    const username = $('#loginUsername').val().trim();
+    const password = $('#loginPassword').val();
+    const gasUrl   = $('#loginGasUrl').val().trim();
+
+    // ซ่อน error เดิม
+    $('#loginError').hide().text('');
+
+    if (!username || !password) {
+        showLoginError('กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน');
+        return;
+    }
+    if (!isValidGasUrl(gasUrl)) {
+        showLoginError('กรุณาใส่ Google Apps Script URL ให้ถูกต้องก่อนเข้าสู่ระบบ');
+        return;
+    }
+
+    const btn = $('#btnLogin');
+    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> กำลังตรวจสอบ...');
+
+    // เรียก GAS action: login
+    const result = await callGasWithUrl(gasUrl, 'login', { username, password });
+
+    btn.prop('disabled', false).html('<i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ');
+
+    if (!result) {
+        showLoginError('ไม่สามารถเชื่อมต่อ Google Apps Script ได้ กรุณาตรวจสอบ URL');
+        return;
+    }
+    if (result.status !== 'success') {
+        showLoginError(result.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+        return;
+    }
+
+    // Login สำเร็จ
+    const user = result.user;
+    saveSession(user);
+    enterMainPage(user);
+}
+
+// callGas โดยรับ url ตรงๆ (ใช้ตอน login ก่อนที่ session จะถูกตั้ง)
+async function callGasWithUrl(url, action, payload) {
+    const params = new URLSearchParams({
+        action:  action,
+        payload: JSON.stringify(payload || {})
+    });
+    try {
+        const res  = await fetch(`${url}?${params.toString()}`, { method: 'GET', cache: 'no-cache' });
+        const json = await res.json();
+        return json;
+    } catch (err) {
+        console.error('GAS Login Error:', err);
+        return null;
+    }
+}
+
+function showLoginError(msg) {
+    $('#loginError').text(msg).show();
+}
+
+function enterMainPage(user) {
+    // อัปเดต UI
+    const initials = (user.displayName || user.username || 'U').charAt(0).toUpperCase();
+    $('#userAvatar').text(initials);
+    $('#userDisplayName').text(user.displayName || user.username);
+
+    const isAdmin = (user.role || '').toLowerCase() === 'admin';
+    $('#userRoleBadge')
+        .text(isAdmin ? 'Admin' : 'User')
+        .removeClass('role-admin role-user')
+        .addClass(isAdmin ? 'role-admin' : 'role-user');
+
+    const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    $('#userLoginTime').text(now);
+
+    // ซ่อน/แสดง admin-only elements
+    if (isAdmin) {
+        $('.admin-only').show();
+    } else {
+        $('.admin-only').hide();
+    }
+
+    // แสดง GAS URL ใน admin card
+    $('#gasWebAppUrl').val(getGasUrl());
+
+    // สลับหน้า
+    $('#loginPage').fadeOut(300, function() {
+        $('#mainPage').fadeIn(400);
+    });
+}
+
+function doLogout() {
+    Swal.fire({
+        title: 'ออกจากระบบ?',
+        text: 'ยืนยันการออกจากระบบ',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'ออกจากระบบ',
+        cancelButtonText: 'ยกเลิก'
+    }).then(r => {
+        if (!r.isConfirmed) return;
+        clearSession();
+        currentCalculation = null;
         cloudHistory = [];
-        return cloudHistory;
-    }
-    showSheetsStatus('<i class="fas fa-spinner fa-spin"></i> กำลังโหลดประวัติจาก Google Sheets...', 'info');
-    const result = await callGas('getHistory', {});
-    if (result && result.status === 'success') {
-        cloudHistory = result.data || [];
-        showSheetsStatus(`<i class="fas fa-check-circle"></i> โหลดประวัติสำเร็จ (${cloudHistory.length} รายการ) — ข้อมูลชุดนี้เหมือนกันทุกเครื่อง`, 'success');
-        return cloudHistory;
-    }
-    showSheetsStatus('<i class="fas fa-exclamation-circle"></i> โหลดประวัติไม่สำเร็จ กรุณาตรวจสอบ URL หรือการตั้งค่าการเผยแพร่ (Deploy) ของ Apps Script', 'danger');
-    cloudHistory = [];
-    return cloudHistory;
+        $('#mainPage').fadeOut(300, function() {
+            // reset form
+            $('#biddingForm')[0].reset();
+            $('#resultsSection, #historySection').hide();
+            $('#formSection').show();
+            $('#loginUsername').val('');
+            $('#loginPassword').val('');
+            $('#loginPage').fadeIn(400);
+        });
+    });
 }
 
 // ==================== CONTRACT PERIOD ====================
@@ -573,16 +992,16 @@ function calculateAll() {
     const socialSecurityRate   = pFloat('socialSecurityRate') / 100;
     const managementCost       = pFloat('managementCost');
     const materialCost         = pFloat('materialCost');
-    const vatRate               = pFloat('vatRate') / 100;
+    const vatRate              = pFloat('vatRate') / 100;
 
-    const totalSalary        = (supervisors * supervisorSalary) + (workers * workerSalary);
-    const avgSalary          = totalWorkers > 0 ? totalSalary / totalWorkers : 0;
-    const socialSecurity     = avgSalary * socialSecurityRate * totalWorkers;
-    const management         = managementCost * totalWorkers;
-    const material           = (materialCost + specialPricePerMonth) * totalWorkers;
-    const total              = totalSalary + socialSecurity + management + material;
-    const vat                = total * vatRate;
-    const netTotal            = total + vat;
+    const totalSalary    = (supervisors * supervisorSalary) + (workers * workerSalary);
+    const avgSalary      = totalWorkers > 0 ? totalSalary / totalWorkers : 0;
+    const socialSecurity = avgSalary * socialSecurityRate * totalWorkers;
+    const management     = managementCost * totalWorkers;
+    const material       = (materialCost + specialPricePerMonth) * totalWorkers;
+    const total          = totalSalary + socialSecurity + management + material;
+    const vat            = total * vatRate;
+    const netTotal       = total + vat;
 
     currentCalculation = {
         projectNumber:   $('#projectNumber').val(),
@@ -669,21 +1088,16 @@ function displayResults(calc) {
     $('html, body').animate({ scrollTop: $('#resultsSection').offset().top - 20 }, 800);
 }
 
-// ==================== SAVE BUTTON (บันทึกขึ้น Google Sheets เท่านั้น) ====================
+// ==================== SAVE ====================
 $('#btnSave').on('click', async function () {
     if (!currentCalculation) { Swal.fire('ข้อผิดพลาด', 'กรุณากดคำนวณราคาก่อนบันทึก', 'error'); return; }
-
-    const gasUrl = getGasUrl();
-    if (!isValidGasUrl(gasUrl)) {
-        Swal.fire('ยังไม่ได้เชื่อมต่อ Google Sheets', 'กรุณาใส่ URL ของ Google Apps Script Web App ในช่อง "เชื่อมต่อ Google Sheets" ก่อนบันทึก', 'warning');
-        return;
-    }
 
     Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
     const result = await callGas('save', {
         data:           currentCalculation,
-        selectedMonths: selectedMonthsForSave
+        selectedMonths: selectedMonthsForSave,
+        savedBy:        currentUser ? (currentUser.displayName || currentUser.username) : 'ไม่ระบุ'
     });
 
     if (result && result.status === 'success') {
@@ -691,20 +1105,35 @@ $('#btnSave').on('click', async function () {
             title: 'บันทึกสำเร็จ!',
             html: `บันทึกโครงการ <strong>${currentCalculation.projectNumber}</strong> ลง Google Sheets เรียบร้อยแล้ว<br>
                    <small>บันทึกเมื่อ: ${result.savedDate || ''}</small><br>
-                   <small><i class="fas fa-table"></i> ข้อมูลนี้จะดูได้จากทุกเครื่องที่เชื่อมต่อ URL เดียวกันนี้ (รวมส่งอีเมลแจ้งเตือนแล้ว)</small>`,
+                   <small><i class="fas fa-user"></i> โดย: ${currentUser ? (currentUser.displayName || currentUser.username) : '-'}</small>`,
             icon: 'success',
             confirmButtonText: 'ตกลง'
         });
     } else {
-        Swal.fire('บันทึกไม่สำเร็จ', (result && result.message) ? result.message : 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้ กรุณาตรวจสอบ URL และการ Deploy', 'error');
+        Swal.fire('บันทึกไม่สำเร็จ', (result && result.message) ? result.message : 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้', 'error');
     }
 });
 
-// ==================== HISTORY TABLE (โหลดจาก Google Sheets ทุกครั้ง) ====================
+// ==================== HISTORY ====================
+async function loadCloudHistory() {
+    showSheetsStatus('<i class="fas fa-spinner fa-spin"></i> กำลังโหลดประวัติ...', 'info');
+    const result = await callGas('getHistory', {});
+    if (result && result.status === 'success') {
+        cloudHistory = result.data || [];
+        showSheetsStatus(`<i class="fas fa-check-circle"></i> โหลดประวัติสำเร็จ (${cloudHistory.length} รายการ)`, 'success');
+        return cloudHistory;
+    }
+    showSheetsStatus('<i class="fas fa-exclamation-circle"></i> โหลดประวัติไม่สำเร็จ', 'danger');
+    cloudHistory = [];
+    return cloudHistory;
+}
+
 async function displayHistory() {
     await loadCloudHistory();
-
     if ($.fn.DataTable.isDataTable('#historyTable')) historyTable.destroy();
+
+    const isAdmin = currentUser && (currentUser.role || '').toLowerCase() === 'admin';
+
     historyTable = $('#historyTable').DataTable({
         data: cloudHistory,
         columns: [
@@ -721,10 +1150,10 @@ async function displayHistory() {
                 }
             },
             { data: 'savedDate', defaultContent: '-' },
-            { data: 'agency', defaultContent: '-' },
+            { data: 'agency',    defaultContent: '-' },
             { data: 'centralPrice', className: 'text-end', defaultContent: '0', render: d => '฿' + formatCurrency(d || 0) },
             { data: 'selectedMonths', className: 'text-center', defaultContent: '-' },
-            { data: 'monthlyCost', className: 'text-end', defaultContent: '0', render: d => '฿' + formatCurrency(d || 0) },
+            { data: 'monthlyCost',  className: 'text-end', defaultContent: '0', render: d => '฿' + formatCurrency(d || 0) },
             {
                 data: 'difference', className: 'text-end', defaultContent: '0',
                 render: function (d) {
@@ -736,10 +1165,13 @@ async function displayHistory() {
             {
                 data: null, orderable: false, className: 'text-center',
                 render: function (data, type, row, meta) {
+                    const deleteBtn = isAdmin
+                        ? `<button class="btn-delete ms-1" onclick="deleteHistoryItem(${meta.row})" title="ลบ"><i class="fas fa-trash"></i></button>`
+                        : '';
                     return `
                         <button class="btn btn-info btn-sm me-1"    onclick="viewDetails(${meta.row})"    title="ดูรายละเอียด"><i class="fas fa-eye"></i></button>
                         <button class="btn btn-warning btn-sm me-1" onclick="openStatusModal(${meta.row})" title="อัปเดตสถานะ"><i class="fas fa-edit"></i></button>
-                        <button class="btn-delete"                  onclick="deleteHistoryItem(${meta.row})" title="ลบ"><i class="fas fa-trash"></i></button>
+                        ${deleteBtn}
                     `;
                 }
             }
@@ -783,6 +1215,7 @@ window.viewDetails = function (rowIndex) {
                 <p><strong>ระยะเวลาคำนวณ:</strong> ${item.selectedMonths} เดือน</p>
                 <p><strong>รายจ่ายทั้งหมด:</strong> ฿${formatCurrency(item.monthlyCost)}</p>
                 <p><strong>ผลต่าง:</strong> <span class="${item.difference > 0 ? 'difference-profit' : 'difference-loss'}">฿${formatCurrency(Math.abs(item.difference))}</span></p>
+                ${item.savedBy ? `<p><strong>บันทึกโดย:</strong> ${item.savedBy}</p>` : ''}
             </div>
             ${item.winningPrice ? `<div class="col-12 mt-3"><h6 class="text-info">ผลการประมูล</h6><p><strong>ราคาที่ชนะ:</strong> ฿${formatCurrency(item.winningPrice)}</p></div>` : ''}
             ${(item.pdfUrl && String(item.pdfUrl).startsWith('http')) ? `<div class="col-12 mt-3"><a href="${item.pdfUrl}" target="_blank" class="btn btn-outline-primary btn-sm"><i class="fas fa-file-pdf"></i> เปิด PDF รายงาน</a></div>` : ''}
@@ -805,10 +1238,9 @@ window.openStatusModal = function (rowIndex) {
 };
 
 $('#btnSaveStatus').on('click', async function () {
-    const id               = $('#modalItemId').val();
-    const newStatus        = $('#modalStatusSelect').val();
-    const newWinningPrice  = pFloat('modalWinningPrice');
-
+    const id              = $('#modalItemId').val();
+    const newStatus       = $('#modalStatusSelect').val();
+    const newWinningPrice = pFloat('modalWinningPrice');
     if (!id) { Swal.fire('เกิดข้อผิดพลาด', 'ไม่พบรหัสรายการ', 'error'); return; }
 
     statusModalInstance.hide();
@@ -820,11 +1252,11 @@ $('#btnSaveStatus').on('click', async function () {
         await displayHistory();
         Swal.fire({
             title: 'อัปเดตสำเร็จ!',
-            html: `อัปเดตสถานะเป็น "<strong>${newStatus}</strong>" แล้ว<br><small>ส่งอีเมลแจ้งเตือนเรียบร้อย</small>`,
+            html: `อัปเดตสถานะเป็น "<strong>${newStatus}</strong>" แล้ว`,
             icon: 'success'
         });
     } else {
-        Swal.fire('อัปเดตไม่สำเร็จ', (result && result.message) ? result.message : 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้', 'error');
+        Swal.fire('อัปเดตไม่สำเร็จ', (result && result.message) ? result.message : 'ไม่สามารถเชื่อมต่อได้', 'error');
     }
 });
 
@@ -842,7 +1274,7 @@ window.deleteHistoryItem = function (rowIndex) {
             await displayHistory();
             Swal.fire('ลบแล้ว!', '', 'success');
         } else {
-            Swal.fire('ลบไม่สำเร็จ', (res && res.message) ? res.message : 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้', 'error');
+            Swal.fire('ลบไม่สำเร็จ', (res && res.message) ? res.message : 'ไม่สามารถเชื่อมต่อได้', 'error');
         }
     });
 };
@@ -851,11 +1283,9 @@ async function searchAndShowHistory(query) {
     $('#formSection, #resultsSection').slideUp();
     $('#historySection').slideDown();
     await displayHistory();
-    const found = cloudHistory.some(item => item.projectNumber && item.projectNumber.toLowerCase().includes(query.toLowerCase()));
     historyTable.search(query).draw();
-    if (!found) {
-        Swal.fire('ไม่พบโครงการ', `ไม่พบเลขที่โครงการ "${query}" ในประวัติ`, 'info');
-    }
+    const found = cloudHistory.some(item => item.projectNumber && item.projectNumber.toLowerCase().includes(query.toLowerCase()));
+    if (!found) Swal.fire('ไม่พบโครงการ', `ไม่พบเลขที่โครงการ "${query}" ในประวัติ`, 'info');
 }
 
 function exportToCSV() {
@@ -879,7 +1309,49 @@ function exportToCSV() {
 
 // ==================== EVENT HANDLERS ====================
 $(document).ready(function () {
-    // วันที่
+
+    // ---- LOGIN ----
+    // โหลด GAS URL ที่เคยบันทึกไว้
+    const savedGasUrl = localStorage.getItem('gasWebAppUrl') ||
+        'https://script.google.com/macros/s/AKfycbx3CFaO5FxqTGfpEWH5Lns8m4YGMvSJtfIHuqeJDHaJWJPu50vRIUyhwjxF-qVZ-iqffw/exec';
+    $('#loginGasUrl').val(savedGasUrl);
+
+    $('#loginGasUrl').on('change', function () {
+        localStorage.setItem('gasWebAppUrl', $(this).val().trim());
+    });
+
+    $('#btnLogin').on('click', doLogin);
+    $('#loginUsername, #loginPassword, #loginGasUrl').on('keypress', function (e) {
+        if (e.which === 13) doLogin();
+    });
+
+    // Toggle password visibility
+    $('#togglePwd').on('click', function () {
+        const inp  = $('#loginPassword');
+        const icon = $('#togglePwdIcon');
+        if (inp.attr('type') === 'password') {
+            inp.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            inp.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+
+    $('#btnLogout').on('click', doLogout);
+
+    // ตรวจ session ที่มีอยู่ (กรณีรีเฟรชหน้า)
+    const existingSession = loadSession();
+    if (existingSession) {
+        // restore gas url ก่อน
+        const savedUrl = sessionStorage.getItem('novasol_gas_url');
+        if (savedUrl) $('#loginGasUrl').val(savedUrl);
+        currentUser = existingSession;
+        $('#loginPage').hide();
+        enterMainPage(existingSession);
+    }
+
+    // ---- FORM ----
     $('#startDate, #endDate').on('change', function () { calculateContractPeriod(); calculateSpecialPricePerMonth(); });
     $('#specialPrice').on('change', calculateSpecialPricePerMonth);
     $('#supervisors, #workers').on('input', calculateTotalWorkers);
@@ -892,7 +1364,7 @@ $(document).ready(function () {
     $('#monthSelector').on('change', updateMonthlyDisplay);
     $('#btnCalculate').on('click', calculateAll);
 
-    // ค้นหา
+    // ---- SEARCH ----
     $('#btnSearchProject').on('click', function () {
         const q = $('#searchProjectInput').val().trim();
         if (!q) { Swal.fire('กรุณากรอกเลขที่โครงการ', '', 'warning'); return; }
@@ -900,7 +1372,7 @@ $(document).ready(function () {
     });
     $('#searchProjectInput').on('keypress', function (e) { if (e.which === 13) { e.preventDefault(); $('#btnSearchProject').click(); } });
 
-    // ประวัติ
+    // ---- HISTORY ----
     $('#btnViewAllHistory, #btnViewHistory').on('click', function () {
         $('#formSection, #resultsSection').slideUp();
         $('#historySection').slideDown();
@@ -924,13 +1396,16 @@ $(document).ready(function () {
                 await displayHistory();
                 Swal.fire('ลบแล้ว!', '', 'success');
             } else {
-                Swal.fire('ลบไม่สำเร็จ', (res && res.message) ? res.message : 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้', 'error');
+                Swal.fire('ลบไม่สำเร็จ', (res && res.message) ? res.message : 'ไม่สามารถเชื่อมต่อได้', 'error');
             }
         });
     });
     $('#btnExportHistory').on('click', exportToCSV);
-    $('#btnFixData').on('click', function () { displayHistory(); }); // ปุ่มรีเฟรชข้อมูลจาก Google Sheets
-    $('#btnPrint').on('click', function () { if (!currentCalculation) { Swal.fire('ข้อผิดพลาด', 'กรุณากดคำนวณราคาก่อน', 'error'); return; } window.print(); });
+    $('#btnFixData').on('click', function () { displayHistory(); });
+    $('#btnPrint').on('click', function () {
+        if (!currentCalculation) { Swal.fire('ข้อผิดพลาด', 'กรุณากดคำนวณราคาก่อน', 'error'); return; }
+        window.print();
+    });
 
     // ตั้งค่าวันเริ่มต้น
     const today = new Date().toISOString().split('T')[0];
@@ -938,22 +1413,6 @@ $(document).ready(function () {
     const end = new Date(); end.setFullYear(end.getFullYear() + 1);
     $('#endDate').val(end.toISOString().split('T')[0]);
     calculateContractPeriod();
-
-    // โหลด GAS URL ที่เคยตั้งค่าไว้ (เก็บใน localStorage เฉพาะ "การตั้งค่า" ไม่ใช่ "ข้อมูล")
-    const savedGasUrl = localStorage.getItem('gasWebAppUrl');
-    if (savedGasUrl) $('#gasWebAppUrl').val(savedGasUrl);
-    $('#gasWebAppUrl').on('change', function () { localStorage.setItem('gasWebAppUrl', $(this).val()); });
-
-    // validate URL แบบ real-time
-    $('#gasWebAppUrl').on('input', function () {
-        const url = $(this).val().trim();
-        if (!url) { hideSheetsStatus(); return; }
-        if (!isValidGasUrl(url)) {
-            showSheetsStatus('<i class="fas fa-exclamation-triangle"></i> URL ต้องขึ้นต้นด้วย https://script.google.com/macros/s/', 'warning');
-        } else {
-            showSheetsStatus('<i class="fas fa-check-circle"></i> URL ถูกต้อง', 'success');
-        }
-    });
 });
 </script>
 </body>
